@@ -34,11 +34,12 @@ export default {
     // Discord signs every request. Verify against the RAW body, before parsing.
     const signature = request.headers.get('x-signature-ed25519');
     const timestamp = request.headers.get('x-signature-timestamp');
-    const body = await request.text();
 
+    // Before reading the body, so unsigned junk costs nothing to refuse.
     if (!signature || !timestamp) {
       return new Response('Missing signature headers', { status: 401 });
     }
+    const body = await request.text();
     const valid = await verifyKey(body, signature, timestamp, env.DISCORD_PUBLIC_KEY);
     if (!valid) {
       return new Response('Bad request signature', { status: 401 });

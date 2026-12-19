@@ -44,6 +44,16 @@ describe('POST — the interactions endpoint', () => {
     assert.equal(response.status, 401);
   });
 
+  it('does not read the body when signature headers are missing', async () => {
+    const request = new Request('https://example.workers.dev/', {
+      method: 'POST',
+      body: '{"type":1}',
+    });
+    const response = await worker.fetch(request as never, env as never);
+    assert.equal(response.status, 401);
+    assert.equal(request.bodyUsed, false);
+  });
+
   it('rejects a bad signature rather than throwing', async () => {
     // A 401 proves verification ran and returned false; a 500 would mean it
     // threw. That distinction is what diagnosed the failed first deploy.
