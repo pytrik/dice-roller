@@ -1,10 +1,22 @@
-# Keeps the commit-pinned actions current. npm security fixes come from the
-# repository's "Dependabot security updates" setting, not from this file.
 version: 2
 updates:
+  # Keeps the commit-pinned actions current.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     cooldown:
       default-days: 7
+
+  # Security fixes only: a limit of 0 turns routine version updates off. They
+  # are grouped because CI fails on any known vulnerability, so two separate
+  # fixes would block each other.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']

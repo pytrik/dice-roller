@@ -1,0 +1,46 @@
+name: CI
+
+# Required to pass before a pull request can merge into main. Uses no secrets
+# and never deploys, so it is safe to run on pull requests from forks.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The "Protect main" ruleset requires a check with this exact name. Renaming
+  # the job blocks every merge until the ruleset is updated too.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Bundle Worker (dry run)
+        run: npx wrangler deploy --dry-run
+
+      # Any severity, dev dependencies included. Runs even when an earlier step
+      # failed, so one run reports everything.
+      - name: No known vulnerabilities
+        if: ${{ !cancelled() }}
+        run: npm audit

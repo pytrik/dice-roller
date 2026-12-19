@@ -18,6 +18,10 @@ Discord dice-rolling bot. Cloudflare Worker, HTTP Interactions, TypeScript, no b
   pushes, force-pushes and deletion are blocked for everyone, owner included.
   Branch, push the branch, open a PR with `gh pr create`. No approval is
   required, but merging is the user's call — do not merge unless asked.
+- **The `check` job in `ci.yml` must pass before merging.** It runs typecheck,
+  tests, a dry-run bundle and `npm audit`, which fails on any known
+  vulnerability, dev dependencies included. A new advisory therefore blocks
+  unrelated PRs on purpose: fix all advisories in one PR first.
 
 ## Stack
 
