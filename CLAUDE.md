@@ -20,7 +20,7 @@ Discord dice-rolling bot. Cloudflare Worker, HTTP Interactions, TypeScript, no b
 | --- | --- | --- |
 | Runtime | Cloudflare Workers | free, no 24/7 process, no server upkeep |
 | Transport | HTTP Interactions (webhook) | slash commands only — no Gateway needed |
-| Language | TypeScript, Node 24 | native `.ts` execution, `--env-file`; no bundler config. `tsc` (TS 7, native) only typechecks |
+| Language | TypeScript, Node 26 | native `.ts` execution, `--env-file`; no bundler config. `tsc` (TS 7, native) only typechecks |
 | Deps | `discord-interactions` only | signature verification; everything else hand-rolled |
 | Tests | `node:test` | zero deps, no build step |
 
@@ -126,6 +126,11 @@ Both of these cost real time once; do not rediscover them.
   later block them, which would leave wrangler without its runtime binary.
   `npm install-scripts approve` writes exact versions; `workerd` releases
   almost daily, so those would go stale on the next update.
+
+- **Run `npm ci` after `npm update`.** Updating TypeScript in place can leave
+  its native platform binary uninstalled, so `tsc` dies with "Unable to resolve
+  @typescript/typescript-win32-x64". The lockfile is correct; only
+  `node_modules` is not.
 
 `npm run endpoint -- <url>` sets the interactions endpoint through the API, so
 the Developer Portal is never needed. `--clear` removes it.

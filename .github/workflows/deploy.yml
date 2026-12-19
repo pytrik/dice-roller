@@ -29,10 +29,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Pinned to Node 24 (current LTS) to match local development.
+      # Pinned to Node 26 (current LTS) to match local development.
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
 
       - run: npm ci

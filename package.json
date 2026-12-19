@@ -20,14 +20,14 @@
     "test": "node --test"
   },
   "dependencies": {
-    "discord-interactions": "^4.1.0"
+    "discord-interactions": "^4.4.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260722.1",
-    "@types/node": "^26.1.2",
-    "marked": "^18.0.7",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.26.0"
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "marked": "^18.4.2",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
   },
   "allowScripts": {
     "esbuild": true,
