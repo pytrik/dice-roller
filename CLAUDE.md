@@ -14,6 +14,11 @@ Discord dice-rolling bot. Cloudflare Worker, HTTP Interactions, TypeScript, no b
   say so and recommend one; don't just present a menu.
 - Ask at the right moment: do everything that doesn't depend on the answer first.
 
+- **`main` is protected: every change goes through a pull request.** Direct
+  pushes, force-pushes and deletion are blocked for everyone, owner included.
+  Branch, push the branch, open a PR with `gh pr create`. No approval is
+  required, but merging is the user's call — do not merge unless asked.
+
 ## Stack
 
 | Piece | Choice | Why |
@@ -131,6 +136,15 @@ Both of these cost real time once; do not rediscover them.
   its native platform binary uninstalled, so `tsc` dies with "Unable to resolve
   @typescript/typescript-win32-x64". The lockfile is correct; only
   `node_modules` is not.
+
+- **`.npmrc` sets `min-release-age=7`,** so npm ignores versions published in
+  the last week; compromised releases are usually caught within days. "Latest"
+  therefore lags on purpose. For an urgent security fix, override it once with
+  `npm update <pkg> --min-release-age=0`.
+
+- **GitHub Actions are pinned to commit SHAs,** with the version in a trailing
+  comment. `.github/dependabot.yml` keeps them current; never replace a SHA
+  with a tag.
 
 `npm run endpoint -- <url>` sets the interactions endpoint through the API, so
 the Developer Portal is never needed. `--clear` removes it.
